@@ -1,6 +1,11 @@
+
 name: Build M3U Finder APK
-on:
+
+'on':
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
@@ -19,10 +24,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: 17
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
+          java-version: '17'
 
       - name: Build APK
         run: |
@@ -34,4 +36,3 @@ jobs:
         with:
           name: M3U-Finder-APK
           path: project/M3U_Finder_Android/app/build/outputs/apk/debug/*.apk
-
