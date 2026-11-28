@@ -31,6 +31,15 @@ jobs:
           unzip -o M3U_Finder_Android_Source.zip -d source
           test -f source/M3U_Finder_Android/app/build.gradle.kts
 
+      - name: Inspect Android source for playback crash
+        run: |
+          echo '===== APP GRADLE ====='
+          cat source/M3U_Finder_Android/app/build.gradle.kts
+          echo '===== MAIN ACTIVITY ====='
+          cat source/M3U_Finder_Android/app/src/main/java/com/m3ufinder/app/MainActivity.kt
+          echo '===== MANIFEST ====='
+          cat source/M3U_Finder_Android/app/src/main/AndroidManifest.xml
+
       - name: Build debug APK
         working-directory: source/M3U_Finder_Android
         run: gradle --no-daemon assembleDebug
