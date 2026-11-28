@@ -30,6 +30,7 @@ jobs:
         run: |
           unzip -o M3U_Finder_Android_Source.zip -d source
           test -f source/M3U_Finder_Android/app/build.gradle.kts
+          if [ -d app-overrides ]; then cp -R app-overrides/. source/M3U_Finder_Android/app/; fi
 
       - name: Inspect Android source for playback crash
         run: |
