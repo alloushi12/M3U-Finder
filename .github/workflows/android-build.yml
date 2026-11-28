@@ -1,0 +1,43 @@
+name: Build M3U Finder APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Extract Android source
+        run: |
+          unzip -o M3U_Finder_Android_Source.zip -d source
+          test -f source/M3U_Finder_Android/app/build.gradle.kts
+
+      - name: Build debug APK
+        working-directory: source/M3U_Finder_Android
+        run: gradle --no-daemon assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: M3U-Finder-debug-APK
+          path: source/M3U_Finder_Android/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error
